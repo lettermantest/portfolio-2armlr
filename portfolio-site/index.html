@@ -215,7 +215,8 @@
         i++;
         setTimeout(type, 150);
       } else {
-        // Typing complete — hide the cursor
+        // Typing complete — stop blinking and hide the cursor
+        cursor.style.animation = 'none';
         cursor.style.opacity = '0';
         cursor.style.transition = 'opacity 0.3s ease';
       }

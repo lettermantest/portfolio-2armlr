@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2armlr | Portfolio</title>
-  <meta name="description" content="Portfolio of @2armlr — developer, creator, builder.">
+  <title>2armLR | Portfolio</title>
+  <meta name="description" content="Portfolio of @2armLR — developer, creator, builder.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -168,14 +168,11 @@
       box-shadow: 6px 6px 0 #000;
     }
 
-    /* cursor dot */
+    /* cursor bar */
     .cursor {
       display: inline-block;
-      width: 10px;
-      height: 10px;
-      background: var(--accent);
       animation: blink 1s infinite;
-      margin-left: 4px;
+      margin-left: 2px;
     }
 
     @keyframes blink {
@@ -190,7 +187,7 @@
 
   <section class="hero">
     <div class="hero-content">
-      <h1>hi, i'm <span>2armlr</span><span class="cursor"></span></h1>
+      <h1 id="typewriter">hi, i'm <span id="typed-name"></span><span class="cursor">|</span></h1>
       <p>i build digital experiences that matter. developer, creator, perpetual learner turning ideas into code.</p>
       <div class="hero-buttons">
         <a href="https://github.com/lettermantest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">github</a>
@@ -202,7 +199,21 @@
   </div>
 
   <script>
-    // No extra scripts needed for single-page minimal design
+    // Typing animation for the name
+    const nameText = '2armLR';
+    const typedName = document.getElementById('typed-name');
+    let i = 0;
+
+    function type() {
+      if (i < nameText.length) {
+        typedName.textContent += nameText.charAt(i);
+        i++;
+        setTimeout(type, 150);
+      }
+    }
+
+    // Start typing after a short delay
+    setTimeout(type, 500);
   </script>
 </body>
 </html>

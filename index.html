@@ -206,6 +206,7 @@
     // Typing animation for the name
     const nameText = '2armLR';
     const typedName = document.getElementById('typed-name');
+    const cursor = document.querySelector('.cursor');
     let i = 0;
 
     function type() {
@@ -213,6 +214,10 @@
         typedName.textContent += nameText.charAt(i);
         i++;
         setTimeout(type, 150);
+      } else {
+        // Typing complete — hide the cursor
+        cursor.style.opacity = '0';
+        cursor.style.transition = 'opacity 0.3s ease';
       }
     }
 
